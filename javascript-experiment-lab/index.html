@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Record Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+ 
+    <header class="header">
+<div>
+<h1>Student Record Explorer</h1>
+<p>JavaScript Experiment Lab</p>
+</div>
+<span class="status">● System Active</span>
+</header>
+ 
+    <main class="container">
+ 
+        <section class="stats">
+<div class="stat-card">
+<span>Total Students</span>
+<h2 id="totalStudents">0</h2>
+</div>
+ 
+            <div class="stat-card">
+<span>Average Mark</span>
+<h2 id="averageMark">0</h2>
+</div>
+ 
+            <div class="stat-card">
+<span>Highest Mark</span>
+<h2 id="highestMark">0</h2>
+</div>
+</section>
+ 
+        <section class="panel">
+<h2>Add New Student</h2>
+ 
+            <form id="studentForm">
+<div class="form-grid">
+ 
+                    <div class="form-group">
+<label for="studentName">Student Name</label>
+<input type="text" id="studentName" placeholder="Enter student name" maxlength="60" required>
+</div>
+ 
+                    <div class="form-group">
+<label for="studentSubject">Subject</label>
+<input type="text" id="studentSubject" placeholder="Enter subject" maxlength="60" required>
+</div>
+ 
+                    <div class="form-group">
+<label for="studentMark">Mark</label>
+<input type="number" id="studentMark" placeholder="Enter mark" min="0" max="100" step="1" required>
+</div>
+ 
+                </div>
+ 
+                <button type="submit" class="btn primary">+ Add Student</button>
+</form>
+</section>
+ 
+        <section class="panel">
+<div class="table-header">
+<div>
+<h2>Student Records</h2>
+<p>Manage and explore student information</p>
+</div>
+ 
+                <input type="search" id="searchInput" placeholder="Search by name or subject...">
+</div>
+ 
+            <div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Student Name</th>
+<th>Subject</th>
+<th>Mark</th>
+<th>Grade</th>
+<th>Action</th>
+</tr>
+</thead>
+ 
+                    <tbody id="studentTableBody"></tbody>
+</table>
+ 
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No student records found.
+</p>
+</div>
+ 
+            <div class="actions">
+<button id="exportBtn" class="btn success">Export JSON</button>
+<button id="importBtn" class="btn secondary">Import JSON</button>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<button id="resetBtn" class="btn danger">Reset Sample Data</button>
+</div>
+ 
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+</section>
+ 
+    </main>
+ 
+    <footer>
+<p>JavaScript Experiment Lab | Student Record Explorer</p>
+</footer>
+ 
+</body>
+</html>
